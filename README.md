@@ -10,6 +10,13 @@
 | 上游 | Sukka 和 Loyalsoldier 的通用规则集由 Surge 直接订阅 |
 | 本机 Surge | 策略组、节点、认证参数、订阅地址和规则顺序 |
 
+## 仓库文件
+
+- `priority/proxy.list`、`priority/ai.list`：需要优先于进程规则匹配的域名列表
+- `netflix.list`、`gpt.list`、`pikpak.list`、`custom.list`、`youtube.list`、`Telegram.list`、`Streaming.list`、`Global.list`：各服务与通用分流规则
+- `Advertising.list`、`AdvertisingPlus.list`、`Hijacking.list`、`Privacy.list`、`Unbreak.list`：广告、劫持、隐私拦截与防误杀放行规则
+- `tests/test_rules.py`：规则文本与域名匹配范围的单元测试
+
 ### 优先匹配的域名
 
 需要优先于进程规则的域名按出口归类，智能代理放在 `priority/proxy.list`，AI 出口放在 `priority/ai.list`。PikPak 下载规则优先于这两张表。普通域名分流继续在 `custom.list` 和 `gpt.list` 维护。
